@@ -1,22 +1,30 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import AppIcon from '~/components/ui/AppIcon.vue'
-import type { LoginField } from '../types/auth'
 
 const props = withDefaults(
   defineProps<{
-    field: LoginField
+    field: string
     label: string
     modelValue: string
     placeholder: string
-    icon: 'email' | 'lock'
+    icon?: 'email' | 'lock'
     error?: string
     autocomplete: string
+    inputType?: 'email' | 'password' | 'text'
+    surface?: boolean
     toggleable?: boolean
+    valid?: boolean
+    statusText?: string
   }>(),
   {
     error: '',
+    icon: undefined,
+    inputType: 'text',
+    surface: false,
     toggleable: false,
+    valid: false,
+    statusText: '',
   },
 )
 
@@ -26,7 +34,9 @@ const emit = defineEmits<{
 }>()
 
 const showPassword = ref(false)
-const inputType = computed(() => (props.toggleable && showPassword.value ? 'text' : 'password'))
+const inputType = computed(() =>
+  props.toggleable && showPassword.value ? 'text' : props.toggleable ? 'password' : props.inputType,
+)
 
 function handleInput(event: Event) {
   emit('update:modelValue', (event.target as HTMLInputElement).value)
@@ -36,21 +46,27 @@ function handleInput(event: Event) {
 
 <template>
   <div class="auth-field">
-    <label class="auth-label" :for="`${field}-input`">{{ label }}</label>
+    <label class="auth-label-row" :for="`${field}-input`">
+      <span class="auth-label">{{ label }}</span>
+      <span v-if="valid" class="auth-valid">
+        <AppIcon name="check" :size="14" />
+        <span v-if="statusText">{{ statusText }}</span>
+      </span>
+    </label>
     <div class="auth-input-shell">
-      <span class="auth-input-icon">
+      <span v-if="icon" class="auth-input-icon">
         <AppIcon :name="icon" :size="20" />
       </span>
       <input
         :id="`${field}-input`"
-        :type="toggleable ? inputType : 'email'"
+        :type="inputType"
         :value="modelValue"
         :autocomplete="autocomplete"
         :placeholder="placeholder"
         :aria-invalid="Boolean(error)"
         :aria-describedby="error ? `${field}-error` : undefined"
         class="auth-input"
-        :class="{ 'has-toggle': toggleable }"
+        :class="{ 'has-icon': icon, 'has-toggle': toggleable, 'is-surface': surface }"
         @input="handleInput"
       />
       <button

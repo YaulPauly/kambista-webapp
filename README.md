@@ -23,6 +23,7 @@ npm run dev
 ## Validaciones
 
 ```bash
+npm test
 npm run format:check
 npm run lint
 npm run typecheck

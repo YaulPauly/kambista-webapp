@@ -12,6 +12,7 @@
     "format:check": "prettier --check .",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
+    "test": "vitest run",
     "typecheck": "nuxt typecheck",
     "validate": "npm run format:check && npm run lint && npm run typecheck"
   },
@@ -26,6 +27,7 @@
     "@nuxt/eslint": "^1.17.0",
     "prettier": "^3.10.1",
     "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3.3.14"
   }
 }

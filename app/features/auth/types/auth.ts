@@ -9,3 +9,18 @@ export interface LoginResult {
 }
 
 export type LoginField = keyof LoginForm
+
+export interface RegisterForm {
+  fullName: string
+  email: string
+  password: string
+  confirmPassword: string
+}
+
+export type RegisterField = keyof RegisterForm
+
+export interface PasswordStrength {
+  score: 0 | 1 | 2 | 3
+  label: string
+  detail: string
+}

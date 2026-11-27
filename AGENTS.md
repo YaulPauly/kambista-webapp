@@ -8,6 +8,7 @@ Este repositorio contiene el frontend de Kambista. La aplicación se ejecuta com
 
 - `npm install`: instala dependencias.
 - `npm run dev`: inicia el servidor en `http://localhost:3001`.
+- `npm test`: ejecuta las pruebas unitarias.
 - `npm run validate`: ejecuta formato, ESLint y typecheck.
 - `npm run build`: genera el build de producción.
 

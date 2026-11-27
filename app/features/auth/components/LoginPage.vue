@@ -19,10 +19,10 @@ import LoginForm from './LoginForm.vue'
         <footer class="auth-footer">
           <p>
             ¿No tienes una cuenta?
-            <a class="auth-link" href="#registro">
+            <NuxtLink class="auth-link" to="/register">
               Regístrate
               <AppIcon name="arrow-right" :size="16" />
-            </a>
+            </NuxtLink>
           </p>
         </footer>
       </section>

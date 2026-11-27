@@ -1,5 +1,6 @@
 <script setup lang="ts">
-type IconName = 'arrow-right' | 'email' | 'error' | 'eye' | 'eye-off' | 'lock' | 'spinner'
+type IconName =
+  'arrow-right' | 'check' | 'email' | 'error' | 'eye' | 'eye-off' | 'lock' | 'spinner' | 'verified'
 
 withDefaults(
   defineProps<{
@@ -50,6 +51,15 @@ withDefaults(
     <template v-else-if="name === 'arrow-right'">
       <path d="M5 12h14" />
       <path d="m13 6 6 6-6 6" />
+    </template>
+    <template v-else-if="name === 'check'">
+      <path d="m5 12 4 4L19 6" />
+    </template>
+    <template v-else-if="name === 'verified'">
+      <path
+        d="m12 3 2.1 1.4 2.5-.1.9 2.3 2 1.5-.8 2.4.8 2.4-2 1.5-.9 2.3-2.5-.1L12 21l-2.1-1.4-2.5.1-.9-2.3-2-1.5.8-2.4-.8-2.4 2-1.5.9-2.3 2.5.1L12 3Z"
+      />
+      <path d="m8.5 12 2.3 2.3 4.7-4.7" />
     </template>
     <template v-else-if="name === 'spinner'">
       <path d="M20 12a8 8 0 1 1-2.34-5.66" />

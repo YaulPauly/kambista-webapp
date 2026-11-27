@@ -14,6 +14,7 @@ const { form, errors, isLoading, successMessage, clearFieldError, submit } = use
       :model-value="form.email"
       placeholder="nombre@ejemplo.com"
       icon="email"
+      input-type="email"
       autocomplete="email"
       :error="errors.email"
       @update:model-value="form.email = $event"
@@ -26,6 +27,7 @@ const { form, errors, isLoading, successMessage, clearFieldError, submit } = use
       :model-value="form.password"
       placeholder="••••••••••••"
       icon="lock"
+      input-type="password"
       autocomplete="current-password"
       toggleable
       :error="errors.password"
