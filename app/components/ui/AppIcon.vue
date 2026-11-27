@@ -1,0 +1,58 @@
+<script setup lang="ts">
+type IconName = 'arrow-right' | 'email' | 'error' | 'eye' | 'eye-off' | 'lock' | 'spinner'
+
+withDefaults(
+  defineProps<{
+    name: IconName
+    size?: number
+  }>(),
+  {
+    size: 20,
+  },
+)
+</script>
+
+<template>
+  <svg
+    :width="size"
+    :height="size"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <template v-if="name === 'email'">
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </template>
+    <template v-else-if="name === 'lock'">
+      <rect x="4" y="10" width="16" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+    </template>
+    <template v-else-if="name === 'eye'">
+      <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
+      <circle cx="12" cy="12" r="2.5" />
+    </template>
+    <template v-else-if="name === 'eye-off'">
+      <path d="m3 3 18 18" />
+      <path d="M10.6 6.2A10.6 10.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17.2 17.2 0 0 1-3 3.6" />
+      <path d="M6.6 6.7C4 8.2 2.5 12 2.5 12s3.5 6 9.5 6a9.7 9.7 0 0 0 3.2-.5" />
+      <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+    </template>
+    <template v-else-if="name === 'error'">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 8v4" />
+      <path d="M12 16h.01" />
+    </template>
+    <template v-else-if="name === 'arrow-right'">
+      <path d="M5 12h14" />
+      <path d="m13 6 6 6-6 6" />
+    </template>
+    <template v-else-if="name === 'spinner'">
+      <path d="M20 12a8 8 0 1 1-2.34-5.66" />
+    </template>
+  </svg>
+</template>

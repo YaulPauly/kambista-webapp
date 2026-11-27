@@ -5,9 +5,13 @@ export default defineNuxtConfig({
     port: 3001,
   },
   devtools: { enabled: true },
-  modules: ['@nuxt/eslint'],
+  css: ['~/assets/css/main.css'],
+  modules: ['@nuxt/eslint', '@nuxt/ui'],
   ssr: false,
   typescript: {
     strict: true,
+  },
+  ui: {
+    fonts: false,
   },
 })
