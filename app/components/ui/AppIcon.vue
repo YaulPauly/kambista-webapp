@@ -1,6 +1,20 @@
 <script setup lang="ts">
 type IconName =
-  'arrow-right' | 'check' | 'email' | 'error' | 'eye' | 'eye-off' | 'lock' | 'spinner' | 'verified'
+  | 'arrow-right'
+  | 'check'
+  | 'check-circle'
+  | 'chevron-down'
+  | 'currency-exchange'
+  | 'email'
+  | 'error'
+  | 'eye'
+  | 'eye-off'
+  | 'lock'
+  | 'logout'
+  | 'schedule'
+  | 'spinner'
+  | 'swap'
+  | 'verified'
 
 withDefaults(
   defineProps<{
@@ -54,6 +68,34 @@ withDefaults(
     </template>
     <template v-else-if="name === 'check'">
       <path d="m5 12 4 4L19 6" />
+    </template>
+    <template v-else-if="name === 'check-circle'">
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8 12 2.5 2.5L16 9" />
+    </template>
+    <template v-else-if="name === 'chevron-down'">
+      <path d="m6 9 6 6 6-6" />
+    </template>
+    <template v-else-if="name === 'currency-exchange'">
+      <path d="M4 7h12" />
+      <path d="m13 4 3 3-3 3" />
+      <path d="M20 17H8" />
+      <path d="m11 14-3 3 3 3" />
+    </template>
+    <template v-else-if="name === 'logout'">
+      <path d="M14 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8" />
+      <path d="M10 12h10" />
+      <path d="m17 8 3 4-3 4" />
+    </template>
+    <template v-else-if="name === 'schedule'">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </template>
+    <template v-else-if="name === 'swap'">
+      <path d="M7 7h13" />
+      <path d="m16 4 4 3-4 3" />
+      <path d="M17 17H4" />
+      <path d="m8 14-4 3 4 3" />
     </template>
     <template v-else-if="name === 'verified'">
       <path
