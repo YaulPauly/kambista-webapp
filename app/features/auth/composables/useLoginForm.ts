@@ -1,5 +1,6 @@
 import { computed, reactive, ref } from 'vue'
-import { loginMock } from '../data/auth.mock'
+import { getApiErrorMessage } from '../services/api-client'
+import { loginUser } from '../services/auth.api'
 import type { LoginField, LoginForm } from '../types/auth'
 
 type LoginErrors = Partial<Record<LoginField, string>>
@@ -14,6 +15,7 @@ export function useLoginForm() {
   const errors = ref<LoginErrors>({})
   const isLoading = ref(false)
   const successMessage = ref('')
+  const apiError = ref('')
 
   const hasErrors = computed(() => Object.keys(errors.value).length > 0)
 
@@ -25,6 +27,7 @@ export function useLoginForm() {
 
     errors.value = nextErrors
     successMessage.value = ''
+    apiError.value = ''
   }
 
   function validate() {
@@ -43,20 +46,28 @@ export function useLoginForm() {
 
   async function submit() {
     successMessage.value = ''
+    apiError.value = ''
 
     if (!validate()) return
 
     isLoading.value = true
 
     try {
-      const result = await loginMock({
+      await loginUser({
         email: form.email.trim(),
         password: form.password,
       })
 
-      if (result.success) {
-        successMessage.value = result.message
+      successMessage.value = 'Sesión iniciada correctamente.'
+
+      if (import.meta.client) {
+        await navigateTo('/exchange')
       }
+    } catch (error) {
+      apiError.value = getApiErrorMessage(
+        error,
+        'No se pudo iniciar sesión. Verifica tus datos e intenta nuevamente.',
+      )
     } finally {
       isLoading.value = false
     }
@@ -66,6 +77,7 @@ export function useLoginForm() {
     form,
     errors,
     hasErrors,
+    apiError,
     isLoading,
     successMessage,
     clearFieldError,

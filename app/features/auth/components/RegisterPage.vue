@@ -24,10 +24,6 @@ import RegisterForm from './RegisterForm.vue'
         </footer>
       </section>
 
-      <p class="trust-footer">
-        <AppIcon name="verified" :size="16" />
-        <span>Registro regulado por la SBS (Resolución N° 03348-2017)</span>
-      </p>
     </main>
   </div>
 </template>

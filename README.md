@@ -2,7 +2,7 @@
 
 Frontend de la prueba técnica de Kambista, construido con Nuxt 4, Vue 3 y TypeScript.
 
-La aplicación funciona como SPA y el servidor de desarrollo usa el puerto `3001`.
+La aplicación funciona como SPA y el servidor de desarrollo usa el puerto `5173`.
 
 ## Instalación
 
@@ -14,11 +14,15 @@ npm install
 
 ## Desarrollo
 
-Inicia el servidor en `http://localhost:3001`:
+Inicia el servidor en `http://localhost:5173`:
 
 ```bash
 npm run dev
 ```
+
+La aplicación consume el backend desde `http://localhost:3000` por defecto. Puedes cambiarlo
+con `NUXT_PUBLIC_API_BASE_URL`; para desarrollo local, copia `.env.example` como `.env` si
+necesitas declarar explícitamente la variable.
 
 ## Validaciones
 

@@ -3,7 +3,8 @@ import AppIcon from '~/components/ui/AppIcon.vue'
 import AuthField from './AuthField.vue'
 import { useLoginForm } from '../composables/useLoginForm'
 
-const { form, errors, isLoading, successMessage, clearFieldError, submit } = useLoginForm()
+const { apiError, form, errors, isLoading, successMessage, clearFieldError, submit } =
+  useLoginForm()
 </script>
 
 <template>
@@ -41,5 +42,6 @@ const { form, errors, isLoading, successMessage, clearFieldError, submit } = use
     </button>
 
     <p v-if="successMessage" class="auth-feedback" role="status">{{ successMessage }}</p>
+    <p v-if="apiError" class="auth-error auth-form-error" role="alert">{{ apiError }}</p>
   </form>
 </template>

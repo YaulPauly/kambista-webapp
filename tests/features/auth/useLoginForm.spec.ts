@@ -1,5 +1,13 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { useLoginForm } from '../../../app/features/auth/composables/useLoginForm'
+
+vi.mock('../../../app/features/auth/services/auth.api', () => ({
+  loginUser: vi.fn(async () => ({
+    accessToken: 'access-token',
+    refreshToken: 'refresh-token',
+    user: { id: 'user-id', name: 'Usuario', email: 'usuario@kambista.test', role: 'user' },
+  })),
+}))
 
 describe('useLoginForm', () => {
   it('reports required field errors', async () => {

@@ -8,6 +8,21 @@ export interface LoginResult {
   message: string
 }
 
+export type UserRole = 'user' | 'admin'
+
+export interface AuthUser {
+  id: string
+  name: string
+  email: string
+  role: UserRole
+}
+
+export interface AuthSession {
+  accessToken: string
+  refreshToken: string
+  user: AuthUser
+}
+
 export type LoginField = keyof LoginForm
 
 export interface RegisterForm {

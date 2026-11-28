@@ -7,6 +7,7 @@ import { useRegisterForm } from '../composables/useRegisterForm'
 const {
   form,
   errors,
+  apiError,
   isLoading,
   successMessage,
   passwordStrength,
@@ -91,5 +92,6 @@ const {
     </button>
 
     <p v-if="successMessage" class="auth-feedback" role="status">{{ successMessage }}</p>
+    <p v-if="apiError" class="auth-error auth-form-error" role="alert">{{ apiError }}</p>
   </form>
 </template>

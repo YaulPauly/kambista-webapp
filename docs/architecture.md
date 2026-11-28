@@ -2,7 +2,7 @@
 
 ## Estado actual
 
-El proyecto parte de un scaffold Nuxt 4. La aplicación se ejecuta como SPA (`ssr: false`) y el servidor de desarrollo usa el puerto `3001`.
+El proyecto parte de un scaffold Nuxt 4. La aplicación se ejecuta como SPA (`ssr: false`) y el servidor de desarrollo usa el puerto `5173`.
 
 El documento original de requerimientos de la prueba no está presente en este repositorio. Hasta incorporarlo, el contexto funcional pegado en la conversación es la referencia provisional.
 

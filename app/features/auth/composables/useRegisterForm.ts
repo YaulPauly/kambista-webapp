@@ -1,5 +1,6 @@
 import { computed, reactive, ref } from 'vue'
-import { registerMock } from '../data/register.mock'
+import { getApiErrorMessage } from '../services/api-client'
+import { loginUser, registerUser } from '../services/auth.api'
 import type { PasswordStrength, RegisterField, RegisterForm } from '../types/auth'
 
 type RegisterErrors = Partial<Record<RegisterField, string>>
@@ -40,6 +41,7 @@ export function useRegisterForm() {
   const errors = ref<RegisterErrors>({})
   const isLoading = ref(false)
   const successMessage = ref('')
+  const apiError = ref('')
 
   const passwordStrength = computed(() => getPasswordStrength(form.password))
   const isNameValid = computed(() => form.fullName.trim().split(/\s+/).length >= 2)
@@ -60,6 +62,7 @@ export function useRegisterForm() {
 
     errors.value = nextErrors
     successMessage.value = ''
+    apiError.value = ''
   }
 
   function validate() {
@@ -86,17 +89,38 @@ export function useRegisterForm() {
 
   async function submit() {
     successMessage.value = ''
+    apiError.value = ''
 
     if (!validate()) return
 
     isLoading.value = true
 
     try {
-      const result = await registerMock({ ...form })
+      await registerUser({ ...form })
 
-      if (result.success) {
-        successMessage.value = result.message
+      try {
+        await loginUser({
+          email: form.email.trim(),
+          password: form.password,
+        })
+      } catch (loginError) {
+        apiError.value = getApiErrorMessage(
+          loginError,
+          'Tu cuenta fue creada, pero no se pudo iniciar sesión automáticamente. Intenta iniciar sesión manualmente.',
+        )
+        return
       }
+
+      successMessage.value = 'Cuenta creada e iniciando sesión...'
+
+      if (import.meta.client) {
+        await navigateTo('/exchange')
+      }
+    } catch (error) {
+      apiError.value = getApiErrorMessage(
+        error,
+        'No se pudo crear la cuenta. Revisa los datos e intenta nuevamente.',
+      )
     } finally {
       isLoading.value = false
     }
@@ -112,6 +136,7 @@ export function useRegisterForm() {
     isEmailValid,
     isPasswordValid,
     isConfirmPasswordValid,
+    apiError,
     clearFieldError,
     submit,
   }

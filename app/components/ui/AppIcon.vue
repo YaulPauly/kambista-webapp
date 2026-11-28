@@ -1,9 +1,12 @@
 <script setup lang="ts">
 type IconName =
   | 'arrow-right'
+  | 'calendar'
   | 'check'
   | 'check-circle'
   | 'chevron-down'
+  | 'chevron-left'
+  | 'chevron-right'
   | 'currency-exchange'
   | 'email'
   | 'error'
@@ -11,7 +14,10 @@ type IconName =
   | 'eye-off'
   | 'lock'
   | 'logout'
+  | 'person-search'
+  | 'refresh'
   | 'schedule'
+  | 'search'
   | 'spinner'
   | 'swap'
   | 'verified'
@@ -66,6 +72,10 @@ withDefaults(
       <path d="M5 12h14" />
       <path d="m13 6 6 6-6 6" />
     </template>
+    <template v-else-if="name === 'calendar'">
+      <rect x="4" y="5" width="16" height="15" rx="2" />
+      <path d="M8 3v4M16 3v4M4 9h16" />
+    </template>
     <template v-else-if="name === 'check'">
       <path d="m5 12 4 4L19 6" />
     </template>
@@ -75,6 +85,12 @@ withDefaults(
     </template>
     <template v-else-if="name === 'chevron-down'">
       <path d="m6 9 6 6 6-6" />
+    </template>
+    <template v-else-if="name === 'chevron-left'">
+      <path d="m15 18-6-6 6-6" />
+    </template>
+    <template v-else-if="name === 'chevron-right'">
+      <path d="m9 18 6-6-6-6" />
     </template>
     <template v-else-if="name === 'currency-exchange'">
       <path d="M4 7h12" />
@@ -87,9 +103,25 @@ withDefaults(
       <path d="M10 12h10" />
       <path d="m17 8 3 4-3 4" />
     </template>
+    <template v-else-if="name === 'person-search'">
+      <circle cx="9" cy="8" r="3" />
+      <path d="M3.5 19a5.5 5.5 0 0 1 11 0" />
+      <circle cx="17" cy="16" r="3" />
+      <path d="m19.2 18.2 2 2" />
+    </template>
+    <template v-else-if="name === 'refresh'">
+      <path d="M20 11a8 8 0 0 0-14.7-4L4 9" />
+      <path d="M4 4v5h5" />
+      <path d="M4 13a8 8 0 0 0 14.7 4L20 15" />
+      <path d="M20 20v-5h-5" />
+    </template>
     <template v-else-if="name === 'schedule'">
       <circle cx="12" cy="12" r="9" />
       <path d="M12 7v5l3 2" />
+    </template>
+    <template v-else-if="name === 'search'">
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m16 16 5 5" />
     </template>
     <template v-else-if="name === 'swap'">
       <path d="M7 7h13" />
