@@ -1,23 +1,28 @@
 import type { CurrencyCode } from '~/features/currencies/types/currency'
 
+export type ExchangeCurrencyCode = Extract<CurrencyCode, 'USD' | 'PEN'>
+
 export interface ExchangeRate {
   baseCurrency: Exclude<CurrencyCode, 'PEN'>
   quoteCurrency: 'PEN'
   buy: string
   sell: string
+  source: string
+  effectiveDate: string
+  fetchedAt: string
 }
 
 export interface ExchangeRequest {
   amount: string
-  fromCurrency: CurrencyCode
-  toCurrency: CurrencyCode
+  fromCurrency: ExchangeCurrencyCode
+  toCurrency: ExchangeCurrencyCode
 }
 
 export interface ExchangeResult {
   operationCode: string
   sentAmount: string
-  sentCurrency: CurrencyCode
+  sentCurrency: ExchangeCurrencyCode
   receivedAmount: string
-  receivedCurrency: CurrencyCode
+  receivedCurrency: ExchangeCurrencyCode
   appliedRate: string
 }

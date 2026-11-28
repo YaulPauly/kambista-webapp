@@ -3,8 +3,28 @@ import AppIcon from '~/components/ui/AppIcon.vue'
 import type { ExchangeRate } from '../types/exchange'
 
 defineProps<{
-  rate: ExchangeRate
+  isLoading: boolean
+  rate: ExchangeRate | null
+  rateError: string
 }>()
+
+function formatFetchedAt(value: string | undefined): string {
+  if (!value) {
+    return ''
+  }
+
+  const date = new Date(value)
+
+  if (Number.isNaN(date.getTime())) {
+    return ''
+  }
+
+  return new Intl.DateTimeFormat('es-PE', {
+    dateStyle: 'short',
+    timeStyle: 'short',
+    timeZone: 'America/Lima',
+  }).format(date)
+}
 </script>
 
 <template>
@@ -16,19 +36,26 @@ defineProps<{
       </div>
       <span class="exchange-rate-status">
         <AppIcon name="schedule" :size="16" />
-        Última actualización: hace 15 segundos
+        <template v-if="isLoading">Consultando tipo de cambio…</template>
+        <template v-else-if="rateError">Tipo de cambio no disponible</template>
+        <template v-else>
+          {{ rate?.source || 'Fuente no disponible' }} ·
+          {{ formatFetchedAt(rate?.fetchedAt) || 'Fecha no disponible' }}
+        </template>
       </span>
     </div>
 
     <div class="exchange-rate-values" aria-label="Tipo de cambio actual">
       <div class="exchange-rate-value">
         <span>Compra</span>
-        <strong>{{ rate.buy }} PEN</strong>
+        <strong>{{ rate?.buy || '—' }} PEN</strong>
       </div>
       <div class="exchange-rate-value">
         <span>Venta</span>
-        <strong>{{ rate.sell }} PEN</strong>
+        <strong>{{ rate?.sell || '—' }} PEN</strong>
       </div>
     </div>
+
+    <p v-if="rateError" class="exchange-rate-error" role="alert">{{ rateError }}</p>
   </section>
 </template>

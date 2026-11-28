@@ -17,7 +17,26 @@ describe('useExchangeCalculator', () => {
     expect(calculator.form.fromCurrency).toBe('USD')
     expect(calculator.form.toCurrency).toBe('PEN')
     expect(calculator.receivedAmount.value).toBe('3738.00')
-    expect(calculator.appliedRate.value).toBe('3.7380')
+    expect(calculator.appliedRate.value).toBe('3.738')
+  })
+
+  it('recalculates the amount to send when the received amount is edited', () => {
+    const calculator = useExchangeCalculator()
+
+    calculator.receivedAmount.value = '350'
+    calculator.handleReceivedAmountInput()
+
+    expect(calculator.form.amount).toBe('1317.75')
+    expect(calculator.receivedAmount.value).toBe('350')
+  })
+
+  it('recalculates the amount to receive when the sent amount is edited', () => {
+    const calculator = useExchangeCalculator()
+
+    calculator.form.amount = '200'
+    calculator.handleAmountInput()
+
+    expect(calculator.receivedAmount.value).toBe('53.12')
   })
 
   it('rejects amounts with more than two decimal places', async () => {
